@@ -1,0 +1,56 @@
+
+class BankAccount {
+    // Attributes
+    String name;
+    double balance;
+
+    // Constructor
+    BankAccount(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
+    }
+
+    // Getter
+    public double getBalance() {
+        return balance;
+    }
+
+    // Setter
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    // Display information
+    public void display() {
+        System.out.println("Owner: " + name);
+        System.out.println("Balance: " + balance + " KZT");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Create objects
+        BankAccount account1 = new BankAccount("Alex", 50000);
+        BankAccount account2 = new BankAccount("John", 30000);
+
+        // Display accounts
+        account1.display();
+        account2.display();
+
+        // Change balance
+        account1.setBalance(60000);
+
+        System.out.println("\nAfter deposit:");
+        account1.display();
+
+        // Compare balances
+        System.out.println("\nComparison:");
+
+        if (account1.getBalance() > account2.getBalance()) {
+            System.out.println(account1.name + " has more money.");
+        } else {
+            System.out.println(account2.name + " has more money.");
+        }
+    }
+}
